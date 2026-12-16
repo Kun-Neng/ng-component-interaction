@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Security updates only: no routine version-update PRs.
+    open-pull-requests-limit: 0
+    # The app still runs Angular 9/11. Major jumps of the Angular toolchain
+    # belong in a planned Angular upgrade, not in automatic dependency bumps.
+    ignore:
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-devkit/*"
+        update-types: ["version-update:semver-major"]
